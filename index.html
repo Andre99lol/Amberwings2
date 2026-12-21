@@ -15,7 +15,6 @@
 :root{
   --footer-bg:#0a0a0a;
   --text-subtle:#e5e7eb;
-  --cut: 22%; /* inclinazione del taglio obliquo */
 }
 body{
   margin:0;
@@ -80,8 +79,6 @@ body{
   background-repeat: no-repeat;
   isolation: isolate;
   aspect-ratio: 16 / 4;
-  /* sovrapposizione: ogni card sale e copre la precedente */
-  margin-top: calc(var(--cut) * -1);
 }
 .link-card::before {
   content: "";
@@ -104,46 +101,28 @@ body{
   text-shadow: 0 2px 8px rgba(0,0,0,0.8);
 }
 
-/* ===== TAGLI OBLIQUI ALTERNATI =====
-   Tipo A: bordo superiore inclinato in basso a destra, bordo inferiore piatto
-   → la card successiva (tipo B) ha bordo superiore piatto che combacia
-*/
+/* ===== TAGLI OBLIQUI ALTERNATI ===== */
+/* Tipo A: path esatto richiesto */
 .link-card.trap-a,
 .link-card.trap-a::before {
-  clip-path: polygon(0% 0%, 100% var(--cut), 100% 100%, 0% 100%);
+  clip-path: polygon(0% 30%, 100% 0%, 100% 70%, 0% 105%);
 }
-/* Tipo B: bordo superiore piatto, bordo inferiore inclinato in basso a sinistra
-   → combacia con il bordo superiore della card successiva (tipo A)
-*/
+/* Tipo B: speculare verticale per alternare il verso */
 .link-card.trap-b,
 .link-card.trap-b::before {
-  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% calc(100% - var(--cut)));
+  clip-path: polygon(0% 0%, 100% 30%, 100% 105%, 0% 70%);
 }
 
-/* Prima card: bordo superiore piatto (sotto il titolo) */
+/* Prima card: tutti gli angoli (sotto il titolo) */
 .link-card.trap-first,
 .link-card.trap-first::before {
   clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
 }
-/* Ultima card: bordo inferiore piatto (sopra il QR) */
+/* Ultima card: tutti gli angoli (sopra il QR) */
 .link-card.trap-last,
 .link-card.trap-last::before {
   clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
 }
-
-/* La prima card non deve salire sopra il titolo */
-.link-card.trap-first {
-  margin-top: 0;
-}
-
-/* Z-index crescente: ogni card copre quella sopra */
-.link-card:nth-child(1) { z-index: 1; }
-.link-card:nth-child(2) { z-index: 2; }
-.link-card:nth-child(3) { z-index: 3; }
-.link-card:nth-child(4) { z-index: 4; }
-.link-card:nth-child(5) { z-index: 5; }
-.link-card:nth-child(6) { z-index: 6; }
-.link-card:nth-child(7) { z-index: 7; }
 
 /* Immagini di sfondo */
 .card-facebook {
