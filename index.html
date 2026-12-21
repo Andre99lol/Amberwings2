@@ -108,6 +108,18 @@ body.font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Conso
   text-shadow: 0 2px 8px rgba(0,0,0,0.8);
 }
 
+/* ===== TRAPEZI ALTERNATI ===== */
+/* Trapezio A: base maggiore in alto, si restringe in basso */
+.link-card.trap-a,
+.link-card.trap-a::before {
+  clip-path: polygon(0% 0%, 100% 0%, 90% 100%, 10% 100%);
+}
+/* Trapezio B: base maggiore in basso, si restringe in alto */
+.link-card.trap-b,
+.link-card.trap-b::before {
+  clip-path: polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%);
+}
+
 /* Immagini di sfondo coerenti con i link */
 .card-facebook {
   background-image: url("https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=1200&q=80");
@@ -287,25 +299,25 @@ body{
     <p style="color:var(--text-subtle);">Lista di link utili per seguire le attività del club</p>
 
     <div style="display:flex;flex-direction:column;width:100%;">
-      <a class="link-card card-facebook" href="https://www.facebook.com/profile.php?id=61576399365300" target="_blank" rel="noopener">
+      <a class="link-card card-facebook trap-a" href="https://www.facebook.com/profile.php?id=61576399365300" target="_blank" rel="noopener">
         <span>Facebook</span>
       </a>
-      <a class="link-card card-instagram" href="https://www.instagram.com/" target="_blank" rel="noopener">
+      <a class="link-card card-instagram trap-b" href="https://www.instagram.com/" target="_blank" rel="noopener">
         <span>Instagram</span>
       </a>
-      <a class="link-card card-whatsapp" href="https://chat.whatsapp.com/HJa5EgQ3fgI4b6Il8HDtJi" target="_blank" rel="noopener">
+      <a class="link-card card-whatsapp trap-a" href="https://chat.whatsapp.com/HJa5EgQ3fgI4b6Il8HDtJi" target="_blank" rel="noopener">
         <span>WhatsApp</span>
       </a>
-      <a class="link-card card-discord" href="https://discord.gg/MJC6veKcF" target="_blank" rel="noopener">
+      <a class="link-card card-discord trap-b" href="https://discord.gg/MJC6veKcF" target="_blank" rel="noopener">
         <span>Discord</span>
       </a>
-      <a class="link-card card-gear" href="https://gearsports.it/club/2cac9621-ba9a-4ae5-8c30-81da6ba2ee87" target="_blank" rel="noopener">
+      <a class="link-card card-gear trap-a" href="https://gearsports.it/club/2cac9621-ba9a-4ae5-8c30-81da6ba2ee87" target="_blank" rel="noopener">
         <span>Gear Sports Italia</span>
       </a>
-      <a class="link-card card-canva" href="https://canva.link/omk5cdnnegi3ei6" target="_blank" rel="noopener">
+      <a class="link-card card-canva trap-b" href="https://canva.link/omk5cdnnegi3ei6" target="_blank" rel="noopener">
         <span>Catalogo 3D</span>
       </a>
-      <a class="link-card card-beyblade" href="https://www.unpodigiochi.it/beyx/" target="_blank" rel="noopener">
+      <a class="link-card card-beyblade trap-a" href="https://www.unpodigiochi.it/beyx/" target="_blank" rel="noopener">
         <span>Inventario Beyblade X</span>
       </a>
     </div>
