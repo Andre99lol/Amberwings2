@@ -61,7 +61,7 @@ body.font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Conso
   margin:0 0 5%;
 }
 
-/* ===== CARD A TUTTA LARGHEZZA, SENZA PADDING, SENZA SPAZI ===== */
+/* ===== CARD A TUTTA LARGHEZZA ===== */
 .link-card {
   display: flex;
   align-items: center;
@@ -97,7 +97,7 @@ body.font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Conso
 }
 .link-card:hover {
   box-shadow: inset 0 0 0 2px #ffffff, inset 0 0 28px rgba(255,255,255,0.45);
-  z-index: 1;
+  z-index: 10;
 }
 .link-card:hover::before {
   background: linear-gradient(120deg, rgba(0,0,0,0.30) 0%, rgba(0,0,0,0.10) 50%, rgba(0,0,0,0.40) 100%);
@@ -108,16 +108,37 @@ body.font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Conso
   text-shadow: 0 2px 8px rgba(0,0,0,0.8);
 }
 
-/* ===== TRAPEZI ALTERNATI ===== */
-/* Trapezio A: base maggiore in alto, si restringe in basso */
+/* ===== TRAPEZI RETTANGOLI ALTERNATI (solo card centrali) ===== */
+/* Tipo A: taglio obliquo in basso a destra */
 .link-card.trap-a,
 .link-card.trap-a::before {
-  clip-path: polygon(0% 0%, 100% 0%, 90% 100%, 10% 100%);
+  clip-path: polygon(0% 0%, 100% 0%, 100% 70%, 0% 100%);
 }
-/* Trapezio B: base maggiore in basso, si restringe in alto */
+/* Tipo B: taglio obliquo in basso a sinistra (speculare) */
 .link-card.trap-b,
 .link-card.trap-b::before {
-  clip-path: polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%);
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 70%);
+}
+
+/* ===== PRIMA E ULTIMA CARD: NESSUN TAGLIO, TUTTI GLI ANGOLI ===== */
+.link-card.trap-first,
+.link-card.trap-first::before,
+.link-card.trap-last,
+.link-card.trap-last::before {
+  clip-path: none;
+}
+
+/* ===== SOVRAPPOSIZIONE LEGGERA PER NON LASCIARE FESSURE ===== */
+.link-card + .link-card {
+  margin-top: -1.5%;
+}
+/* La prima card non deve sovrapporsi a nulla */
+.link-card.trap-first {
+  margin-top: 0;
+}
+/* L'ultima card non deve essere coperta dalla successiva (non c'è) */
+.link-card.trap-last {
+  margin-bottom: 0;
 }
 
 /* Immagini di sfondo coerenti con i link */
@@ -299,7 +320,7 @@ body{
     <p style="color:var(--text-subtle);">Lista di link utili per seguire le attività del club</p>
 
     <div style="display:flex;flex-direction:column;width:100%;">
-      <a class="link-card card-facebook trap-a" href="https://www.facebook.com/profile.php?id=61576399365300" target="_blank" rel="noopener">
+      <a class="link-card card-facebook trap-first" href="https://www.facebook.com/profile.php?id=61576399365300" target="_blank" rel="noopener">
         <span>Facebook</span>
       </a>
       <a class="link-card card-instagram trap-b" href="https://www.instagram.com/" target="_blank" rel="noopener">
@@ -317,7 +338,7 @@ body{
       <a class="link-card card-canva trap-b" href="https://canva.link/omk5cdnnegi3ei6" target="_blank" rel="noopener">
         <span>Catalogo 3D</span>
       </a>
-      <a class="link-card card-beyblade trap-a" href="https://www.unpodigiochi.it/beyx/" target="_blank" rel="noopener">
+      <a class="link-card card-beyblade trap-last" href="https://www.unpodigiochi.it/beyx/" target="_blank" rel="noopener">
         <span>Inventario Beyblade X</span>
       </a>
     </div>
