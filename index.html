@@ -40,15 +40,15 @@ body.font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Conso
 .container{
   max-width:640px;
   width:100%;
-  margin-bottom:32px;
+  margin:0;
   padding:0;
-  border-radius:16px;
-  background:rgba(255,255,255,0.08);
-  border:1px solid rgba(255,255,255,0.2);
-  backdrop-filter:blur(20px);
+  border-radius:0;
+  background:transparent;
+  border:0;
+  backdrop-filter:none;
   text-align:center;
-  box-shadow:0 12px 40px rgba(0,0,0,.25);
-  overflow:hidden;
+  box-shadow:none;
+  overflow:visible;
 }
 .container h1,
 .container > p{
@@ -61,7 +61,7 @@ body.font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Conso
   margin:0 0 5%;
 }
 
-/* ===== CARD A TUTTA LARGHEZZA, SENZA PADDING ===== */
+/* ===== CARD A TUTTA LARGHEZZA, SENZA PADDING, SENZA SPAZI ===== */
 .link-card {
   display: flex;
   align-items: center;
@@ -78,11 +78,9 @@ body.font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Conso
   font-weight: 700;
   font-size: 1.05rem;
   letter-spacing: 0.02em;
-  border: 2px solid rgba(255,255,255,0.18);
-  border-left: 0;
-  border-right: 0;
+  border: 0;
   box-shadow: none;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: box-shadow 0.25s ease;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -98,7 +96,6 @@ body.font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Conso
   transition: background 0.25s ease;
 }
 .link-card:hover {
-  border-color: #ffffff;
   box-shadow: inset 0 0 0 2px #ffffff, inset 0 0 28px rgba(255,255,255,0.45);
   z-index: 1;
 }
