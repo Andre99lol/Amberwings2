@@ -45,15 +45,31 @@ body{
   box-shadow:none;
   overflow:visible;
 }
-.container h1,
 .container > p{
   padding:0 5%;
-}
-.container h1{
-  margin:5% 0 3%;
-}
-.container > p{
   margin:0 0 5%;
+  color:var(--text-subtle);
+}
+
+/* ===== LOGO ===== */
+.logo-wrap{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  width:100%;
+  padding:5% 0 3%;
+}
+.logo{
+  width:30%;
+  max-width:160px;
+  height:auto;
+  cursor:pointer;
+  transform-origin:center center;
+  will-change:transform;
+  transition:none;
+  -webkit-tap-highlight-color:transparent;
+  user-select:none;
+  display:block;
 }
 
 /* ===== CARD ===== */
@@ -101,24 +117,17 @@ body{
   text-shadow: 0 2px 8px rgba(0,0,0,0.8);
 }
 
-/* ===== TAGLI OBLIQUI ALTERNATI ===== */
-/* Tipo A: path esatto richiesto */
+/* ===== PATH BASE E VARIANTI CHE COMBACIANO ===== */
 .link-card.trap-a,
 .link-card.trap-a::before {
   clip-path: polygon(0% 30%, 100% 0%, 100% 70%, 0% 105%);
 }
-/* Tipo B: speculare verticale per alternare il verso */
 .link-card.trap-b,
 .link-card.trap-b::before {
-  clip-path: polygon(0% 0%, 100% 30%, 100% 105%, 0% 70%);
+  clip-path: polygon(0% 35%, 100% 0%, 100% 105%, 0% 70%);
 }
-
-/* Prima card: tutti gli angoli (sotto il titolo) */
 .link-card.trap-first,
-.link-card.trap-first::before {
-  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
-}
-/* Ultima card: tutti gli angoli (sopra il QR) */
+.link-card.trap-first::before,
 .link-card.trap-last,
 .link-card.trap-last::before {
   clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
@@ -179,9 +188,12 @@ body{
 </head>
 <div class="content-wrapper">
   <div class="container">
-    
-    <h1>AMBER WINGS CLUB</h1>
-    <p style="color:var(--text-subtle);">Lista di link utili per seguire le attività del club</p>
+
+    <div class="logo-wrap">
+      <img src="icona.jpeg" alt="AMBER WINGS CLUB" class="logo" id="logo">
+    </div>
+
+    <p>Lista di link utili per seguire le attività del club</p>
 
     <div style="display:flex;flex-direction:column;width:100%;">
       <a class="link-card card-facebook trap-first" href="https://www.facebook.com/profile.php?id=61576399365300" target="_blank" rel="noopener">
@@ -212,8 +224,52 @@ body{
       <img src="" alt="QR code">
       <p>Scan to open / share</p>
     </div>
-    
+
   </div>
 </div>
+
+<script>
+(function(){
+  const logo = document.getElementById('logo');
+  let animating = false;
+
+  function animateLogo(){
+    if (animating) return;
+    animating = true;
+
+    const duration = 900; // ms
+    const start = performance.now();
+
+    function frame(now){
+      const t = Math.min((now - start) / duration, 1);
+
+      // rotazione: 0 → 360°
+      const rot = t * 360;
+
+      // scala: 1 → 1.3 a metà (t=0.5) → 1 a fine (t=1)
+      // curva "campana": 1 + 0.3 * sin(π * t)
+      const scale = 1 + 0.3 * Math.sin(Math.PI * t);
+
+      logo.style.transform = `rotate(${rot}deg) scale(${scale})`;
+
+      if (t < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        logo.style.transform = 'rotate(0deg) scale(1)';
+        animating = false;
+      }
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  logo.addEventListener('click', animateLogo);
+  // supporto touch esplicito per evitare doppio trigger su alcuni browser
+  logo.addEventListener('touchend', function(e){
+    e.preventDefault();
+    animateLogo();
+  }, {passive:false});
+})();
+</script>
 </body>
 </html>
